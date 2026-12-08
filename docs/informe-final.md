@@ -1,7 +1,5 @@
 # Informe Final · DrinkoWebApp
 
-> Borrador. Se exporta a PDF para la entrega. Los textos entre corchetes `[...]` los completa el equipo.
-
 ## Portada
 
 - **Universidad y carrera**: Universidad Tecnológica Nacional · Tecnicatura Universitaria en Programación
@@ -11,13 +9,13 @@
 - **Integrantes**: Javier Isaias Ovelar y Gastón Paschetta
 - **Tutor**: Oscar Londero
 - **Año**: 2026
-- **Repositorio**: https://github.com/paschedev/DrinkoWebApp (versión entregada: tag `[v1.0.0]`)
+- **Repositorio**: https://github.com/paschedev/DrinkoWebApp (versión entregada: [completar])
 - **Sistema desplegado**: https://drinko-beryl.vercel.app
   - Evento de prueba: https://drinko-beryl.vercel.app/e/k7f3q9mx (QR en `docs/qr-evento-demo.svg`)
   - Barra: https://drinko-beryl.vercel.app/login (`staff1@drinko.test` / `drinko-demo-2026`, cuenta ficticia)
   - Panel del Organizador: el mismo login con `organizador@drinko.test` y la misma contraseña
 - **API**: https://drinkowebapp-production.up.railway.app
-- **Video**: [link del video]
+- **Video**: [completar]
 
 ## 1. Problema y contexto
 
@@ -135,23 +133,23 @@ Se eligió un monolito modular y no microservicios: para un equipo de dos person
 - `auth`: login, sesiones y permisos por evento.
 
 **Recorrido de compra**:
-1. El asistente escanea el QR de acceso y abre el catálogo (`/e/[code]`). [Captura]
-2. Arma el carrito y, si quiere, lo divide en tickets (`/e/[code]/cart`). [Captura]
+1. El asistente escanea el QR de acceso y abre el catálogo (`/e/[code]`). [captura]
+2. Arma el carrito y, si quiere, lo divide en tickets (`/e/[code]/cart`). [captura]
 3. Al confirmar, el backend crea el pedido y reserva el stock en una sola transacción.
-4. En la pantalla de pago simulado ve el tiempo que le queda a la reserva y paga (`/e/[code]/payment/[id]`). [Captura]
-5. Con el pago aprobado, sus tickets aparecen activos, cada uno con su QR (`/tickets`). [Captura]
+4. En la pantalla de pago simulado ve el tiempo que le queda a la reserva y paga (`/e/[code]/payment/[id]`). [captura]
+5. Con el pago aprobado, sus tickets aparecen activos, cada uno con su QR (`/tickets`). [captura]
 
 **Recorrido de la barra**:
 1. El staff ingresa (`/login`) y elige su evento.
-2. Escanea el QR con la cámara del celular (`/bar/[eventId]/scan`). Ve en verde el número del ticket y qué entregar, o en rojo el motivo del rechazo. [Captura]
-3. Ajusta precio, stock o disponibilidad durante el evento (`/bar/[eventId]/products`). Cada cambio queda registrado. [Captura]
-4. Consulta lo vendido que todavía no se retiró (`/bar/[eventId]/demand`). [Captura]
+2. Escanea el QR con la cámara del celular (`/bar/[eventId]/scan`). Ve en verde el número del ticket y qué entregar, o en rojo el motivo del rechazo. [captura]
+3. Ajusta precio, stock o disponibilidad durante el evento (`/bar/[eventId]/products`). Cada cambio queda registrado. [captura]
+4. Consulta lo vendido que todavía no se retiró (`/bar/[eventId]/demand`). [captura]
 
 **Recorrido del organizador**:
 1. Ingresa con el mismo login y llega a sus eventos (`/panel`).
-2. Carga sus productos en el catálogo maestro (`/panel/catalog`). [Captura]
+2. Carga sus productos en el catálogo maestro (`/panel/catalog`). [captura]
 3. Crea un evento con nombre, inicio, fin y staff (`/panel/events/new`). El servidor genera el código de acceso.
-4. En el detalle del evento suma productos a la oferta, con precio y stock opcional, e imprime el QR de acceso (`/panel/events/[id]`). [Captura]
+4. En el detalle del evento suma productos a la oferta, con precio y stock opcional, e imprime el QR de acceso (`/panel/events/[id]`). [captura]
 
 **Dificultades y cómo se resolvieron**:
 - *Reservar varios productos sin quedar a medias*: el pedido se reserva dentro de una transacción. Cada producto se descuenta con un `UPDATE ... WHERE stock >= cantidad`; si alguno falla, se revierte todo.
@@ -213,7 +211,7 @@ El escáner de la barra se probó con la cámara de un celular real sobre el dep
 
 ### Estimación de impacto
 
-> Estimación teórica, **no medida**. El equipo debe validarla en un evento real.
+> Estimación teórica, **no medida**. Falta validarla en un evento real.
 
 Los tiempos dependen del tamaño del evento y de la cantidad de gente, así que no estimamos tiempos sino un porcentaje de mejora, con un modelo simple:
 
@@ -260,7 +258,7 @@ El catálogo a la vista también puede sumar: algunos clientes eligen productos 
 
 **Evolución futura**: medir el impacto en un evento real (clientes atendidos por hora, y personas que abandonan la fila, con y sin el sistema) para validar la estimación, alta de staff por invitación, Mercado Pago, métricas de venta en tiempo real, QR rotativo para mitigar capturas y un límite de intentos de login compartido si el backend corre en varias instancias.
 
-**Aprendizajes**: [Completar por el equipo.]
+**Aprendizajes**: [completar]
 
 ## 8. Uso de herramientas de IA
 
@@ -268,4 +266,4 @@ Usamos herramientas de IA como asistente para revisar el proyecto, documentarlo,
 
 ## 9. Enlace al video
 
-[Link del video de presentación]
+[completar]
